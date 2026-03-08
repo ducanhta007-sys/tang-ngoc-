@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Ngọc ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%); 
+            font-family: 'Quicksand', sans-serif; 
+            height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 40px 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 77, 64, 0.1);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 { 
+            color: #00796b; 
+            font-size: 2.2em; 
+            margin-bottom: 20px; 
+            font-weight: 700;
+        }
+        
+        p { color: #455a64; line-height: 1.7; margin-bottom: 30px; font-size: 1.1em; }
+
+        .btn {
+            background: #00796b;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #gift-content { display: none; animation: slideUp 0.6s ease-out; }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .petal {
+            position: absolute;
+            top: -10%;
+            z-index: 1;
+            user-select: none;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="welcome-screen">
+            <h1>Gửi Ngọc...</h1>
+            <p>8/3 t có cái này hay lắm,<br>m bấm thử vào xem đi.</p>
+            <button class="btn" onclick="moQua()">Bấm vào đây</button>
+        </div>
+
+        <div id="gift-content">
+            <h1>Chúc mừng 8/3 nhé!</h1>
+            <p>Chúc m mùng 8 tháng 3 vui vẻ, lúc nào cũng tươi tỉnh và gặp nhiều may mắn. <br><br> Cứ tự tin là chính mình thôi, chúc m sớm đạt được mấy cái dự định đang ấp ủ nha!</p>
+            <p style="font-size: 0.9em; color: #999;">- From t -</p>
+        </div>
+    </div>
+
+    <script>
+        function moQua() {
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('gift-content').style.display = 'block';
+            taoHieuUng();
+        }
+
+        function taoHieuUng() {
+            const symbols = ['🌸', '✨', '🍀', '🌼']; 
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                petal.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = Math.random() * 2 + 3 + 's';
+                petal.style.fontSize = Math.random() * 15 + 15 + 'px';
+                document.body.appendChild(petal);
+
+                setTimeout(() => { petal.remove(); }, 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
